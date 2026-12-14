@@ -17,12 +17,10 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
-  atualizar:
+  # 1) Coleta os dados e empacota o site
+  coletar:
     runs-on: ubuntu-latest
     timeout-minutes: 10
-    environment:
-      name: github-pages
-      url: ${{ steps.deploy.outputs.page_url }}
     steps:
       - uses: actions/checkout@v7
 
@@ -41,10 +39,6 @@ jobs:
         with:
           path: app
 
-      - name: Publicar no GitHub Pages
-        id: deploy
-        uses: actions/deploy-pages@v5
-
       # O GitHub pausa tarefas agendadas em repositórios sem commits há 60 dias.
       # Se o último commit tiver mais de 45 dias, cria um commit vazio para manter a coleta ativa.
       - name: Manter a coleta ativa
@@ -59,3 +53,16 @@ jobs:
             git commit --allow-empty -m "Manter coleta automática ativa"
             git push
           fi
+
+  # 2) Publica no GitHub Pages (job separado, como recomenda o GitHub)
+  publicar:
+    needs: coletar
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - name: Publicar no GitHub Pages
+        id: deploy
+        uses: actions/deploy-pages@v5
