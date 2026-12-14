@@ -72,12 +72,17 @@ Ele ganha ícone no Menu Iniciar e abre em janela própria. Para fixar: clique d
 
 ## Uso no dia a dia
 
-- **Ao vivo / Hoje / Amanhã / 7 dias / Resultados / Tudo**: períodos rápidos.
-- **Data**: escolha um dia específico.
-- **Chips de jogos**: clique para ver só um (ou alguns) jogos.
-- **★** ao lado de uma equipe: favorita. O botão **★ Favoritas** mostra só partidas delas.
-- **⚙ Configurações**: escolha quais jogos aparecem e veja o estado das fontes de dados.
-- Atalhos: **/** busca equipe · **R** atualiza.
+A tela tem três áreas:
+
+- **Barra lateral (esquerda):** escolha o jogo (com número de partidas e quantas estão ao vivo) e veja suas **equipes favoritas** com a próxima partida de cada uma. Clique numa favorita para ver só os jogos dela.
+- **Centro:** busca por equipe ou campeonato no topo; faixa de **dias** (com quantidade de jogos por dia; o ícone de calendário escolhe qualquer data); abas **Todas / Ao vivo / Próximas / Encerradas**. As partidas ficam agrupadas por **campeonato**, com os grupos que têm jogos ao vivo ou favoritas primeiro.
+  - Clique numa partida para ver **todas as transmissões**, fase, formato, data completa e os botões **Favoritar** e **Ver só este campeonato**.
+  - O botão de transmissão na própria linha abre a transmissão principal.
+- **Coluna direita (telas largas):** **Ao vivo agora** e **Próximas das favoritas**. Clique para ir direto à partida.
+
+Em telas menores, a barra lateral vira uma fileira de jogos no topo e a coluna direita é ocultada.
+
+Atalhos: **/** busca · **← →** dia anterior/próximo · **R** atualiza · **Esc** limpa a busca.
 
 O app busca dados novos sozinho a cada 5 minutos enquanto está aberto. Para forçar uma coleta nova no servidor: **Actions → Atualizar partidas e publicar → Run workflow**.
 
