@@ -1,0 +1,15 @@
+{
+  "name": "central-esports",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Central de acompanhamento de partidas de esports (PWA + coletor automático).",
+  "scripts": {
+    "collect": "node scripts/collect.mjs",
+    "demo": "node scripts/make-demo.mjs",
+    "serve": "node scripts/serve.mjs"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}

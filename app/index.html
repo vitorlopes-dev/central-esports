@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Central Esports</title>
+  <meta name="description" content="Agenda e resultados de esports no horário de Brasília.">
+  <meta name="theme-color" content="#0b0d14">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icons/icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+  <link rel="stylesheet" href="css/styles.css">
+  <script type="module" src="js/app.js"></script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <img src="icons/icon.svg" alt="" width="30" height="30">
+      <div>
+        <h1>Central Esports</h1>
+        <p class="tz">Horários de Brasília</p>
+      </div>
+    </div>
+    <div class="topbar-actions">
+      <span id="updated" class="updated" title="Última coleta de dados"></span>
+      <button id="btn-install" class="btn btn-ghost" hidden>Instalar app</button>
+      <button id="btn-refresh" class="icon-btn" title="Atualizar agora" aria-label="Atualizar agora">
+        <svg viewBox="0 0 24 24" width="18" height="18"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M20 11a8 8 0 1 0-2.3 5.7M20 4v7h-7"/></svg>
+      </button>
+      <button id="btn-settings" class="icon-btn" title="Configurações" aria-label="Configurações">
+        <svg viewBox="0 0 24 24" width="18" height="18"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h10M18 6h2M4 12h4M12 12h8M4 18h12M20 18h0"/><circle cx="16" cy="6" r="2"/><circle cx="10" cy="12" r="2"/><circle cx="18" cy="18" r="2"/></g></svg>
+      </button>
+    </div>
+  </header>
+
+  <div id="banner" class="banner" hidden></div>
+
+  <main class="layout">
+    <section class="filters" aria-label="Filtros">
+      <div id="game-chips" class="chips" role="group" aria-label="Jogos"></div>
+
+      <div class="toolbar">
+        <div id="views" class="segmented" role="tablist" aria-label="Período">
+          <button data-view="live" role="tab">Ao vivo <span class="count" id="live-count"></span></button>
+          <button data-view="today" role="tab">Hoje</button>
+          <button data-view="tomorrow" role="tab">Amanhã</button>
+          <button data-view="week" role="tab">7 dias</button>
+          <button data-view="results" role="tab">Resultados</button>
+          <button data-view="all" role="tab">Tudo</button>
+        </div>
+
+        <div class="toolbar-fields">
+          <label class="field field-date" title="Escolher um dia">
+            <input type="date" id="f-date" aria-label="Data">
+          </label>
+          <label class="field">
+            <select id="f-tournament" aria-label="Campeonato"><option value="">Todos os campeonatos</option></select>
+          </label>
+          <label class="field field-search">
+            <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></g></svg>
+            <input type="search" id="f-team" placeholder="Buscar equipe…" aria-label="Equipe" autocomplete="off" list="team-list">
+            <datalist id="team-list"></datalist>
+          </label>
+          <button id="f-favs" class="toggle" aria-pressed="false" title="Mostrar só equipes favoritas">★ Favoritas</button>
+          <button id="f-clear" class="btn btn-link" hidden>Limpar filtros</button>
+        </div>
+      </div>
+    </section>
+
+    <section id="list" class="list" aria-live="polite"></section>
+  </main>
+
+  <footer class="footer">
+    Dados: <a href="https://pandascore.co" target="_blank" rel="noopener">PandaScore</a> e
+    <a href="https://liquipedia.net" target="_blank" rel="noopener">Liquipedia</a>
+    (<a href="https://creativecommons.org/licenses/by-sa/3.0/" target="_blank" rel="noopener">CC-BY-SA 3.0</a>).
+    Atualização automática a cada ~30 min.
+  </footer>
+
+  <!-- Configurações -->
+  <dialog id="settings" class="sheet">
+    <form method="dialog" class="sheet-head">
+      <h2>Configurações</h2>
+      <button class="icon-btn" aria-label="Fechar">✕</button>
+    </form>
+
+    <div class="sheet-body">
+      <section>
+        <h3>Meus jogos</h3>
+        <p class="hint">Escolha quais jogos aparecem no app. O número indica quantas partidas há no momento.</p>
+        <div id="games-list" class="games-list"></div>
+      </section>
+
+      <section>
+        <h3>Equipes favoritas</h3>
+        <p class="hint">Clique na ★ ao lado de uma equipe em qualquer partida para favoritá-la. Partidas de favoritas ficam destacadas.</p>
+        <div id="favs-list" class="favs-list"></div>
+      </section>
+
+      <section>
+        <h3>Backup das preferências</h3>
+        <p class="hint">Salve um arquivo com seus jogos e favoritas (por exemplo no Google Drive) e restaure em outro computador.</p>
+        <div class="row">
+          <button id="btn-export" class="btn">Exportar preferências</button>
+          <label class="btn">Importar preferências<input id="file-import" type="file" accept=".json,application/json" hidden></label>
+        </div>
+      </section>
+
+      <section>
+        <h3>Fontes de dados</h3>
+        <div id="sources" class="sources"></div>
+      </section>
+    </div>
+  </dialog>
+
+  <template id="tpl-match">
+    <article class="match">
+      <div class="m-time">
+        <strong class="m-hour"></strong>
+        <span class="badge"></span>
+      </div>
+      <div class="m-main">
+        <div class="m-meta">
+          <span class="game-tag"></span>
+          <span class="m-tournament"></span>
+        </div>
+        <div class="m-teams"></div>
+      </div>
+      <div class="m-actions"></div>
+    </article>
+  </template>
+</body>
+</html>
