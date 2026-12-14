@@ -1,7 +1,7 @@
-﻿// Service worker: deixa o app instalÃ¡vel e funcionando offline.
-// - Arquivos do app: tenta a rede primeiro (atualizaÃ§Ãµes chegam logo) e cai para o cache se offline.
-// - Dados (matches.json): idem; offline, mostra a Ãºltima coleta baixada.
-// Ao mudar arquivos do app, nÃ£o Ã© preciso alterar nada aqui.
+// Service worker: deixa o app instalável e funcionando offline.
+// - Arquivos do app: tenta a rede primeiro (atualizações chegam logo) e cai para o cache se offline.
+// - Dados (matches.json): idem; offline, mostra a última coleta baixada.
+// Ao mudar arquivos do app, não é preciso alterar nada aqui.
 
 const CACHE = 'central-esports-v2';
 const SHELL = [
